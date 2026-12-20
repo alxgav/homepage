@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en" data-theme="homepage">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#050d19" />
+    <meta name="description" content="My Home Page — a quiet corner of the universe, with your own local AI." />
+    <title>My Home Page</title>
+    <link rel="stylesheet" href="/src/style.css" />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="page-shell">
+      <header class="site-nav">
+        <a class="brand" href="#home" aria-label="My Home Page">
+          <span class="brand-symbol" aria-hidden="true">✳</span>
+          <span>my home page<span class="brand-period">.</span></span>
+        </a>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a class="nav-link" href="#home">Home</a>
+          <a class="nav-link" href="#assistant">AI assistant</a>
+          <a class="nav-link" href="#launchpad">Launchpad</a>
+        </nav>
+        <a class="nav-button" href="#assistant">
+          <span class="nav-status-dot" aria-hidden="true"></span>
+          <span>Talk to AI</span>
+        </a>
+      </header>
+
+      <main id="main">
+        <section class="hero-section" id="home" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <span class="intro-badge"><span aria-hidden="true">✦</span> YOUR OWN LITTLE CORNER OF THE UNIVERSE</span>
+            <p class="hero-date" id="local-date">YOUR HOME BASE</p>
+            <h1 id="hero-title">Welcome home,<br /><span>explorer.</span></h1>
+            <p class="hero-description">A quiet place to land, find your next destination, and talk with your own local AI.</p>
+            <div class="hero-actions">
+              <a class="primary-button" href="#assistant">Ask your AI <span aria-hidden="true">↗</span></a>
+              <a class="secondary-button" href="#launchpad">Explore shortcuts</a>
+            </div>
+            <div class="hero-footnote">
+              <span class="tiny-orbit" aria-hidden="true"></span>
+              <span>All systems feel a little closer to home.</span>
+            </div>
+          </div>
+          <figure class="hero-visual">
+            <img src="/imgs/c38b0e9bcad6a0ed4c10e22acc0ed1c9.jpg" alt="A small astronaut in an orange spacesuit sitting on a moon" width="736" height="1308" fetchpriority="high" />
+            <figcaption><span class="caption-line" aria-hidden="true"></span>Somewhere, a new adventure.</figcaption>
+            <div class="hero-clock" aria-label="Local time">
+              <span class="clock-label">LOCAL TIME</span>
+              <time id="local-time">--:--</time>
+            </div>
+          </figure>
+        </section>
+
+        <section class="assistant-section" id="assistant" aria-labelledby="assistant-title">
+          <div class="assistant-intro">
+            <p class="eyebrow">YOUR PRIVATE SPACE</p>
+            <h2 id="assistant-title">A little help from<br /><span>your side of the stars.</span></h2>
+            <p>Your messages go to the AI server on your home network. Nothing is saved in this page.</p>
+            <div class="connection-card">
+              <span class="connection-indicator" id="connection-indicator" aria-hidden="true"></span>
+              <div>
+                <strong id="connection-title">Connecting to your AI</strong>
+                <span id="connection-detail">Checking your local server…</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="chat-panel" aria-label="Local AI chat">
+            <div class="chat-header">
+              <div class="chat-avatar" aria-hidden="true">✳</div>
+              <div class="chat-heading">
+                <strong>Home AI</strong>
+                <span id="chat-model-label">Your local assistant</span>
+              </div>
+              <button class="clear-chat-button" id="clear-chat" type="button" aria-label="Clear conversation" title="Clear conversation">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3" /></svg>
+              </button>
+            </div>
+
+            <div class="chat-messages" id="chat-messages" role="log" aria-live="polite" aria-relevant="additions text">
+              <article class="message assistant-message">
+                <span class="message-avatar" aria-hidden="true">✳</span>
+                <div class="message-content">
+                  <p>Hey, welcome home. What can I help you with?</p>
+                  <time class="message-time">Just now</time>
+                </div>
+              </article>
+            </div>
+
+            <div class="suggestion-row" aria-label="Try asking">
+              <button class="suggestion-chip" type="button" data-prompt="Give me a little inspiration for today.">Inspire me</button>
+              <button class="suggestion-chip" type="button" data-prompt="Help me plan my day.">Plan my day</button>
+              <button class="suggestion-chip" type="button" data-prompt="Tell me something interesting about space.">Space fact</button>
+            </div>
+
+            <form class="chat-composer" id="chat-form">
+              <label class="sr-only" for="chat-input">Message your local AI</label>
+              <textarea id="chat-input" name="message" rows="1" maxlength="4000" placeholder="Message your local AI…" required disabled></textarea>
+              <button class="send-button" id="send-button" type="submit" aria-label="Send message" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              </button>
+              <p class="composer-hint">Enter to send · Shift + Enter for a new line</p>
+            </form>
+            <p class="chat-error" id="chat-error" role="alert" hidden></p>
+          </div>
+        </section>
+
+        <section class="launchpad-section" id="launchpad" aria-labelledby="launchpad-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">READY WHEN YOU ARE</p>
+              <h2 id="launchpad-title">Your launchpad.</h2>
+            </div>
+            <span class="section-note">A few familiar places to start.</span>
+          </div>
+          <div class="launchpad-grid">
+            <a class="launch-card" href="https://www.google.com/" target="_blank" rel="noreferrer">
+              <span class="launch-icon search-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 4 4" /></svg></span>
+              <span class="launch-copy"><strong>Search the web</strong><small>Find something new</small></span>
+              <span class="launch-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="launch-card" href="https://www.youtube.com/" target="_blank" rel="noreferrer">
+              <span class="launch-icon video-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="4" /><path d="m10 9 5 3-5 3z" /></svg></span>
+              <span class="launch-copy"><strong>YouTube</strong><small>Watch and unwind</small></span>
+              <span class="launch-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="launch-card" href="https://github.com/" target="_blank" rel="noreferrer">
+              <span class="launch-icon code-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m8 8-4 4 4 4m8-8 4 4-4 4m-3-10-2 12" /></svg></span>
+              <span class="launch-copy"><strong>GitHub</strong><small>Explore open source</small></span>
+              <span class="launch-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <a class="brand footer-brand" href="#home"><span class="brand-symbol" aria-hidden="true">✳</span><span>my home page<span class="brand-period">.</span></span></a>
+        <p>Made for your own little corner of the universe.</p>
+        <a class="back-to-top" href="#home">Back to top ↑</a>
+      </footer>
+    </div>
+  </body>
+</html>
